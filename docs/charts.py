@@ -9,7 +9,7 @@ ROWS = list(csv.DictReader((ROOT / "bench/results.csv").open(encoding="utf-8")))
 OUT = ROOT / "docs/img"
 
 INK, MUTED, LINE, GRAY, SOFT = "#111111", "#6b6b6b", "#e3e3e3", "#bdbdbd", "#f4f4f4"  # black and white only
-T95 = {4: 3.182, 6: 2.571, 10: 2.262}  # two-sided 95% Student t for 4, 6 and 10 repetitions
+T95 = {4: 3.182, 6: 2.571, 10: 2.262, 20: 2.093}  # two-sided 95% Student t for 4, 6, 10 and 20 repetitions
 NEW, OLD = "claude-sonnet-5-6", "claude-sonnet-5"
 LATEST = "2.1.358"  # headline figures: the line alone, on the newest version measured
 MODELS = [("claude-haiku-5-5", "Haiku 5.5"), ("claude-sonnet-5-6", "Sonnet 5.6"),
@@ -19,7 +19,7 @@ TASKS = ["bug", "multi", "open", "limit", "frete", "estado", "pergunta", "baixo"
 TEXT = {
     "pt": {
         "tag": "Menos tokens no Claude Code, com medição", "big": "custo por tarefa no Sonnet 5.6",
-        "ci": "só a linha no CLAUDE.md  ·  Claude Code 2.1.358  ·  intervalo de 95%: {a} a {b}%  ·  160 rodadas, todas corretas",
+        "ci": "só a linha no CLAUDE.md  ·  Claude Code 2.1.358  ·  intervalo de 95%: {a} a {b}%  ·  320 rodadas, todas corretas",
         "models": "Com o Artifact carregado (2.1.268): custo por tarefa, linha + perfil (IC de 95%)",
         "cols": ["Modelo · esforço", "US$ sem → com", "Corretas sem · com"],
         "forest": "Mudança no custo contra não usar nada (intervalo de 95%)",
@@ -41,7 +41,7 @@ TEXT = {
     },
     "en": {
         "tag": "Fewer tokens in Claude Code, measured", "big": "cost per task on Sonnet 5.6",
-        "ci": "the CLAUDE.md line alone  ·  Claude Code 2.1.358  ·  95% interval: {a} to {b}%  ·  160 runs, all correct",
+        "ci": "the CLAUDE.md line alone  ·  Claude Code 2.1.358  ·  95% interval: {a} to {b}%  ·  320 runs, all correct",
         "models": "With Artifact loaded (2.1.268): cost per task, line + profile (95% CI)",
         "cols": ["Model · effort", "USD without → with", "Correct without · with"],
         "forest": "Cost change against using nothing (95% interval)",

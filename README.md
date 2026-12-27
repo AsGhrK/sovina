@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/img/banner.pt.svg" alt="sovina: custo por tarefa 12% menor no Sonnet 5.6, só com a linha no CLAUDE.md, Claude Code 2.1.358" width="900"></p>
+<p align="center"><img src="docs/img/banner.pt.svg" alt="sovina: custo por tarefa 15% menor no Sonnet 5.6, só com a linha no CLAUDE.md, Claude Code 2.1.358" width="900"></p>
 
 <p align="center"><b>Português</b> · <a href="README.en.md">English</a></p>
 
@@ -8,19 +8,21 @@
 
 ## Resultado
 
-Só a linha no `CLAUDE.md`, contra nada. Claude Code 2.1.358 (a versão mais nova em 27/12/2026), modo headless, esforço `high`, 8 tarefas de programação, 10 repetições:
+Só a linha no `CLAUDE.md`, contra nada. Claude Code 2.1.358 (a versão mais nova em 27/12/2026), modo headless, esforço `high`, 8 tarefas de programação, 20 repetições (duas rodadas de 10, somadas):
 
 | | Sonnet 5.6 | Haiku 5.5 |
 |---|---|---|
-| Custo médio por tarefa (US$), sem → com | 0,0856 → 0,0748 | 0,0070 → 0,0054 |
-| **Mudança no custo** (intervalo de 95%) | **−12%** (−18 a −7) | **−22%** (−25 a −19) |
-| Tokens de resposta | −29% | −27% |
-| Pedidos ao modelo | −14% | −29% |
-| Tokens relidos do cache | −18% | −33% |
-| Linhas novas de código | −49% | −39% |
-| Passaram nos testes ocultos, sem · com (de 80) | 80 · 80 | 80 · 80 |
+| Custo médio por tarefa (US$), sem → com | 0,0867 → 0,0732 | 0,0068 → 0,0055 |
+| **Mudança no custo** (intervalo de 95%) | **−15%** (−19 a −12) | **−20%** (−23 a −17) |
+| Tokens de resposta | −30% | −25% |
+| Pedidos ao modelo | −17% | −26% |
+| Tokens relidos do cache | −20% | −30% |
+| Linhas novas de código | −50% | −39% |
+| Passaram nos testes ocultos, sem · com (de 160) | 160 · 160 | 160 · 160 |
 
-**Quanto você vai poupar depende da tarefa.** No Sonnet, o ganho veio das 4 tarefas escritas depois do ajuste (−23%, de −32 a −15). Nas 4 usadas no ajuste foi −3% (−10 a +4), ou seja, nenhuma economia comprovada. Tarefa a tarefa, o Sonnet foi de +11% (mais caro) a −39%. No Haiku os dois grupos ficaram parecidos (−23% e −21%). Opus não foi medido nesta versão.
+**Quanto você vai poupar depende da tarefa.** No Sonnet, o ganho veio mais das 4 tarefas escritas depois do ajuste (−25%, de −30 a −20) do que das 4 usadas no ajuste (−7%, de −12 a −2). Tarefa a tarefa, foi de +6% (mais caro) a −43%. No Haiku foi o contrário: −23% nas do ajuste e −14% nas novas. Opus não foi medido nesta versão.
+
+**Uma rodada só engana.** O mesmo teste, repetido no mesmo dia e na mesma versão, deu −12% e depois −18% no Sonnet, −22% e depois −17% no Haiku. Os números acima somam as duas.
 
 ![O que muda em cada tarefa](docs/img/metrics.pt.svg)
 
@@ -157,17 +159,17 @@ A linha no `CLAUDE.md` não tira função nenhuma. O perfil tira uma só, e só 
 
 ## Onde o ganho é menor
 
-- **Depende da tarefa.** No Sonnet 5.6, um grupo de tarefas deu −23% e o outro −3%.
+- **Depende da tarefa.** No Sonnet 5.6, um grupo de tarefas deu −25% e o outro −7%.
 - **Sessões longas** e projetos com muitos plugins e servidores MCP não foram medidos.
 - **Assinatura (Pro, Max).** Os valores são preço de API. Não sabemos quanto isso muda no seu limite de uso.
-- **Não medido:** terminal interativo, a linha no app de desktop, Opus no 2.1.358, Codex, Fable.
+- **Não medido:** custo no terminal interativo, a linha no app de desktop, Opus no 2.1.358, Codex, Fable.
 - **A skill em si não foi medida.** O que se mediu foi a linha no `CLAUDE.md`, sozinha ou junto com o `settings.json`. Versões longas da skill, em testes anteriores, custaram o mesmo ou mais.
 
 ## Como foi medido
 
 ![Todas as medições](docs/img/results.pt.svg)
 
-- **Ambiente:** modo headless, sem MCP, sem plugins nem instruções pessoais do usuário; cache aquecido antes de medir. Nas rodadas do 2.1.358 as variáveis de ambiente do app de desktop foram removidas, para valer como um terminal comum.
+- **Ambiente:** modo headless, sem MCP, sem plugins nem instruções pessoais do usuário; cache aquecido antes de medir. Nas rodadas do 2.1.358 as variáveis de ambiente do app de desktop foram removidas, para valer como um terminal comum. São duas rodadas: uma com o executável que vem no app, outra com o do terminal depois de atualizado.
 - **Projeto:** loja fictícia em Python, 45 módulos, gerada pelo próprio script.
 - **Tarefas:** quatro usadas enquanto a skill era ajustada e quatro escritas depois, para conferir. Os pedidos foram em português.
 - **Correção:** cada tarefa tem um teste oculto que o modelo não vê.
@@ -176,10 +178,10 @@ A linha no `CLAUDE.md` não tira função nenhuma. O perfil tira uma só, e só 
 
 | Modelo | Tarefas | Variante | Custo contra não usar nada | Corretas |
 |---|---|---|---|---|
-| Sonnet 5.6 | 8 (10 repetições) | **só a linha** | **−12%** (±2,4) | 80/80 |
-| Sonnet 5.6 | 4 de desenvolvimento | só a linha | −3% (±3,2), não comprovado | 40/40 |
-| Sonnet 5.6 | 4 novas | só a linha | −23% (±3,8) | 40/40 |
-| Haiku 5.5 | 8 (10 repetições) | **só a linha** | **−22%** (±1,3) | 80/80 |
+| Sonnet 5.6 | 8 (20 repetições) | **só a linha** | **−15%** (±1,8) | 160/160 |
+| Sonnet 5.6 | 4 de desenvolvimento | só a linha | −7% (±2,5) | 80/80 |
+| Sonnet 5.6 | 4 novas | só a linha | −25% (±2,5) | 80/80 |
+| Haiku 5.5 | 8 (20 repetições) | **só a linha** | **−20%** (±1,4) | 160/160 |
 
 `±` é o erro padrão.
 
@@ -235,7 +237,7 @@ Tantos `32 · 32` mostram que estas 8 tarefas são fáceis: elas medem custo, ma
 
 - **Para tarefa longa ou difícil, fique no `high`:** nada disso foi medido nelas, e em esforço baixo o modelo confere menos o próprio trabalho.
 - **Os níveis de Haiku e Opus rodaram em horários diferentes**; os do Sonnet, ao mesmo tempo.
-- **Uma primeira rodada do Sonnet foi descartada.** Os nomes longos das pastas do teste faziam o modelo gravar fora do projeto, o que inflava o custo e criava falhas. As pastas passaram a ter nome curto, o Sonnet foi medido de novo nos três níveis e nenhuma chamada saiu do projeto. Haiku e Opus não tinham esse problema em nenhuma rodada.
+- **Uma primeira rodada do Sonnet foi descartada.** Os nomes longos das pastas do teste faziam o modelo gravar fora do projeto, o que inflava o custo e criava falhas. As pastas passaram a ter nome curto, o Sonnet foi medido de novo nos três níveis e nenhuma chamada saiu do projeto. Haiku e Opus não tinham esse problema nessas rodadas. Na segunda rodada do 2.1.358, 9 chamadas citaram um caminho fora do projeto: a própria pasta escrita no formato do Git Bash, ou um script de conferência na pasta temporária.
 - **Fable 5.2 não foi medido:** no plano usado ele exige créditos de uso.
 
 ### Tarefas difíceis
@@ -261,7 +263,7 @@ python bench.py run holdout new.json 10 none line=line.md
 
 ## Perguntas frequentes
 
-**A qualidade cai?** Das 1104 rodadas do arquivo de resultados, 1102 passaram; as 2 que falharam eram do Haiku sem a sovina, por erro no código. São tarefas pequenas, então isso não garante o mesmo em um projeto grande.
+**A qualidade cai?** Das 1424 rodadas do arquivo de resultados, 1422 passaram; as 2 que falharam eram do Haiku sem a sovina, por erro no código. São tarefas pequenas, então isso não garante o mesmo em um projeto grande.
 
 **Por que não pedir só para o modelo falar menos?** Porque a resposta é uma parte pequena do custo. A linha também pede leituras em lote e só o que foi pedido, e é isso que reduz o número de pedidos.
 

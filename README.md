@@ -83,9 +83,12 @@ No primeiro uso, a sovina pergunta se deve ficar **sempre ligada** e em qual ní
 | `full` (padrão) | faz só o que foi pedido |
 | `ultra` | além disso, propõe cortar o que não se justifica e espera sua resposta |
 
+Num teste com um pedido exagerado (exportar em quatro formatos para quem só usa Excel), o `ultra` sempre parou e propôs cortar. `lite`, `full` e até sem a sovina fizeram os quatro e sugeriram o CSV: nesse caso, quase não há diferença entre eles. Como o `ultra` espera resposta, não o use em execução automática.
+
 | Comando | O que faz |
 |---|---|
 | `/sovina` | aplica a economia na sessão atual |
+| `/sovina lite`, `full` ou `ultra` | usa esse nível só nesta sessão, sem mudar arquivo |
 | `/sovina nível` | pergunta de novo se fica sempre ligada e em qual nível |
 | `/sovina perfil` | explica o que você perde, mostra o JSON e só aplica no projeto depois do seu sim |
 | `/sovina perfil off` | desfaz o perfil no projeto |

@@ -79,9 +79,12 @@ On first use, sovina asks whether it should stay **always on** and at which leve
 | `full` (default) | builds only what was asked |
 | `ultra` | also proposes cutting what the need does not justify, and waits |
 
+In a test with an over-scoped request (export four formats for someone who only uses Excel), `ultra` always stopped and proposed a cut. `lite`, `full` and even no sovina built all four and suggested CSV: there is hardly any difference between them in that case. Since `ultra` waits for an answer, do not use it in unattended runs.
+
 | Command | What it does |
 |---|---|
 | `/sovina` | applies the savings in the current session |
+| `/sovina lite`, `full` or `ultra` | uses that level for this session only, changing no file |
 | `/sovina level` | asks again whether it stays always on, and at which level |
 | `/sovina profile` | says what you lose, shows the JSON and applies it only after you say yes |
 | `/sovina profile off` | undoes the profile in the project |

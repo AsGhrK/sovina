@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.1 (2026-12-27)
+
+`/sovina lite`, `full` and `ultra` are now commands that change the level for the session. Before, with the `ultra` line saved, `/sovina full` was ignored in 2 of 3 runs; after the change it was followed in 6 of 6. The level named in the chat now wins over the saved line. The measured `full` line is unchanged.
+
 ## 7.0 (2026-12-24)
 
 Renamed from `enxuto` to `sovina`: another public Claude Code project already uses the old name. Images and the panel are now black and white. First use now asks whether to keep sovina always on and at which level (lite, full, ultra), saved as one `sovina:` line in the global file; `sovina level` asks again. Adds measurements on Haiku 5.5 and Opus 5.6 and at `medium` and `low` effort (cost 15 to 26% lower across models and levels); Fable 5.2 was not measured (needs usage credits). `bench.py` accepts `SOVINA_BENCH_EFFORT`, and `results.csv` has an `effort` column. Sonnet 5.6 was measured again at all levels with short project folder names (line and profile 21% cheaper at `high`); the earlier Sonnet runs were discarded because long folder names made the model write outside the project. `bench.py` now counts such calls. The profile now denies only `Artifact` (denying `DesignSync` did not change the request size, so design sync keeps working), skips projects where `Artifact` is not loaded, and gains `sovina profile off`. Four harder tasks were added to the benchmark (all runs passed with and without; 18 to 21% cheaper on Haiku 5.5 and Sonnet 5.6). The READMEs now describe the optional third-party auto-handoff mod, with its one measurement (about 40% more expensive on a short task).

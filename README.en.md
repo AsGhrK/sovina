@@ -22,7 +22,7 @@ The `CLAUDE.md` line alone, against nothing. Claude Code 2.1.358 (the newest ver
 
 **How much you save depends on the task.** On Sonnet the gain came more from the 4 tasks written after tuning (−25%, −30 to −20) than from the 4 used for tuning (−7%, −12 to −2). Task by task, it ranged from +6% (more expensive) to −43%. On Haiku it was the other way round: −23% on the tuning tasks and −14% on the new ones. Opus was not measured on this version.
 
-**One run can mislead.** The same test, repeated on the same day and version, gave −12% then −18% on Sonnet, and −22% then −17% on Haiku. The figures above pool both.
+**One run can mislead.** The same test, repeated on the same day and version, gave −12% then −18% on Sonnet, and −22% then −17% on Haiku. The figures above pool both. The biggest gap was Haiku on the 4 new tasks: −21% in one run and −8% in the other. We do not know why, and the pooled 95% interval does not fully cover this variation between runs.
 
 ![What changes in each task](docs/img/metrics.en.svg)
 

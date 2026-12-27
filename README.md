@@ -22,7 +22,7 @@ Só a linha no `CLAUDE.md`, contra nada. Claude Code 2.1.358 (a versão mais nov
 
 **Quanto você vai poupar depende da tarefa.** No Sonnet, o ganho veio mais das 4 tarefas escritas depois do ajuste (−25%, de −30 a −20) do que das 4 usadas no ajuste (−7%, de −12 a −2). Tarefa a tarefa, foi de +6% (mais caro) a −43%. No Haiku foi o contrário: −23% nas do ajuste e −14% nas novas. Opus não foi medido nesta versão.
 
-**Uma rodada só engana.** O mesmo teste, repetido no mesmo dia e na mesma versão, deu −12% e depois −18% no Sonnet, −22% e depois −17% no Haiku. Os números acima somam as duas.
+**Uma rodada só engana.** O mesmo teste, repetido no mesmo dia e na mesma versão, deu −12% e depois −18% no Sonnet, −22% e depois −17% no Haiku. Os números acima somam as duas. A maior diferença foi no Haiku, nas 4 tarefas novas: −21% numa rodada e −8% na outra. Não sabemos por quê, e o intervalo de 95% da soma não cobre bem essa variação entre rodadas.
 
 ![O que muda em cada tarefa](docs/img/metrics.pt.svg)
 

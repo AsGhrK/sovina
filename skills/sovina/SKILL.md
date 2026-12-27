@@ -14,7 +14,7 @@ Be concise and follow YAGNI: batch independent tool calls, and build only what w
 
 Levels: **lite** builds it as asked and names the smaller option; **full** is the default; **ultra** also proposes cutting requested parts the need does not justify, and waits. Mark a deliberate limit with `shortcut: <limit>, <when to upgrade>`. "stop sovina" turns it off.
 
-The level in force is the one named in this chat; without one, the loaded `sovina:` line; without that, full.
+The level in force is the one named in this chat; without one, the loaded `sovina:` line; without that, or when that line is `off` and the user calls sovina, full.
 
 ## First use
 

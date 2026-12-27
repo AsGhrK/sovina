@@ -79,7 +79,7 @@ On first use, sovina asks whether it should stay **always on** and at which leve
 | `full` (default) | builds only what was asked |
 | `ultra` | also proposes cutting what the need does not justify, and waits |
 
-In a test with an over-scoped request (export four formats for someone who only uses Excel), `ultra` always stopped and proposed a cut. `lite`, `full` and even no sovina built all four and suggested CSV: there is hardly any difference between them in that case. Since `ultra` waits for an answer, do not use it in unattended runs.
+In a test with an over-scoped request (export four formats for someone who only uses Excel), `ultra` always stopped and proposed a cut. `lite`, `full` and even sovina set to `off` built all four and suggested CSV: there is hardly any difference between them in that case. Since `ultra` waits for an answer, do not use it in unattended runs.
 
 | Command | What it does |
 |---|---|

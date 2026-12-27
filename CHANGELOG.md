@@ -2,7 +2,7 @@
 
 ## 7.1 (2026-12-27)
 
-`/sovina lite`, `full` and `ultra` are now commands that change the level for the session. Before, with the `ultra` line saved, `/sovina full` was ignored in 2 of 3 runs; after the change it was followed in 6 of 6. The level named in the chat now wins over the saved line. The measured `full` line is unchanged.
+`/sovina lite`, `full` and `ultra` are now commands that change the level for the session. Before, with the `ultra` line saved, `/sovina full` was ignored in 2 of 3 runs; after the change it was followed in 9 of 9, and in 3 of 3 when sent alone before the task. The level named in the chat now wins over the saved line. The measured `full` line is unchanged.
 
 ## 7.0 (2026-12-24)
 
